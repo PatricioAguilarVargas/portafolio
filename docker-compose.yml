@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: portafolio-backend
+    ports:
+      - "8085:80"
+    volumes:
+      - ./backend/public:/var/www/html
+      - ./backend/src:/var/www/src
+    env_file:
+      - ./backend/.env
+    networks:
+      - migracions_net
+
+  frontend:
+    image: node:current-alpine
+    container_name: portafolio-frontend
+    working_dir: /app
+    command: npm run dev -- --host
+    ports:
+      - "8084:5173"
+    volumes:
+      - ./frontend:/app
+    networks:
+      - migracions_net
+    depends_on:
+      - backend
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: portafolio-phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: shared_db
+      PMA_PORT: 3306
+    networks:
+      - migracions_net
+
+networks:
+  migracions_net:
+    external: true
+    name: migracions_network

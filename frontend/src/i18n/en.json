@@ -1,0 +1,128 @@
+﻿{
+    "nav": {
+        "projects": "Projects",
+        "skills": "Skills",
+        "about": "About",
+        "trajectory": "Trajectory",
+        "contact": "Contact",
+        "admin": "Dashboard",
+        "returnHome": "Back",
+        "socials": "Check these out",
+        "cv": "Resume"
+    },
+    "login": {
+        "visualTitle": "Authentication <br/>Secure Gateway",
+        "visualSubtitle": "Accessing the executive digital management suite.",
+        "username": "Identity Identifier",
+        "password": "Security Credential",
+        "forgotPassword": "Forgot Password?",
+        "authenticate": "Authenticate Identity",
+        "return": "Return",
+        "welcome": "Welcome back. Please authenticate your identity.",
+        "error": "Identity Verification Failed"
+    },
+    "forgot": {
+        "title": "Recover Access",
+        "subtitle": "Enter your email and we'll send you a link<br>to reset your password",
+        "email": "Email Address",
+        "send": "Send Link",
+        "back": "Back to Login"
+    },
+    "reset": {
+        "title": "New Password",
+        "subtitle": "Enter your new password<br>to recover access",
+        "password": "New Password",
+        "confirm": "Confirm Password",
+        "save": "Save Password",
+        "placeholder": "Minimum 8 characters",
+        "placeholderConfirm": "Repeat the password",
+        "requirements": {
+            "length": "Minimum 8 characters",
+            "upper": "At least one uppercase",
+            "lower": "At least one lowercase",
+            "number": "At least one number",
+            "special": "At least one symbol"
+        }
+    },
+    "brand": {
+        "portfolio": "Portfolio"
+    },
+    "hero": {
+        "greeting": "Engineering with Purpose",
+        "subtitle": "Full Stack Developer & Software Architect",
+        "description": "Engineering high-performance digital experiences with a focus on code quality and user impact."
+    },
+    "projects": {
+        "title": "Selected Work",
+        "subtitle": "A curated collection of digital experiences and engineering solutions built with precision and purpose.",
+        "search": "Search projects...",
+        "filter_all": "All",
+        "loading": "Loading projects...",
+        "loadingDetails": "Loading Project Details...",
+        "none": "No projects found.",
+        "error": "Error loading projects. Please try again later.",
+        "view": "View Project",
+        "view_details": "View Details",
+        "details_title": "Project Details",
+        "links": "Links",
+        "backCatalog": "Back to Catalog",
+        "back_home": "Back to Home",
+        "not_found": "Project Not Found",
+        "not_found_description": "The project you are looking for doesn't exist or has been removed from our catalog.",
+        "no_links": "No public links available for this project.",
+        "viewProject": "View Project",
+        "github": "GitHub"
+    },
+    "skills": {
+        "title": "My Skills",
+        "subtitle": "A comprehensive technical toolkit enabling the creation of robust and scalable digital solutions."
+    },
+    "socials": {
+        "title": "Social Networks",
+        "subtitle": "Let's connect on other digital platforms.",
+        "heading": "Connecting",
+        "headingAccent": "Visions",
+        "description": "Stay up to date with my latest projects, articles, and open source contributions. Follow me on my networks to explore how technology transforms ideas into reality."
+    },
+    "trajectory": {
+        "title": "Professional Path",
+        "subtitle": "A timeline of technical leadership and impact.",
+        "heading": "Building",
+        "headingAccent": "Legacy",
+        "description": "My professional journey has been defined by a constant pursuit of excellence and innovation. Over the years, I have had the privilege of working with amazing teams and contributing to projects that have made a real difference."
+    },
+    "about": {
+        "title": "About Identity",
+        "subtitle": "Discover the vision, experience, and technical philosophy behind my work.",
+        "heading": "Engineering with",
+        "headingAccent": "Purpose.",
+        "years": "Years Experience",
+        "completed": "Projects Completed",
+        "loading": "Loading...",
+        "description": "Hello! I am a Full Stack Developer with {years} years of experience in building scalable web applications. I love solving complex problems and learning new technologies."
+    },
+    "contact": {
+        "title": "Contact",
+        "headingAccent": "NOW",
+        "sectionSubtitle": "Have an idea or a project in mind? Let's discuss how we can bring it to life.",
+        "description": "I am always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Let's connect through social networks and start creating something unique.",
+        "form": {
+            "name": "Your Name",
+            "email": "Email Address",
+            "message": "Message",
+            "placeholderName": "John Doe",
+            "placeholderEmail": "john@example.com",
+            "placeholderMessage": "Tell me about your project...",
+            "send": "Send Message",
+            "sending": "Sending...",
+            "sent": "Sent!"
+        }
+    },
+    "footer": {
+        "ready": "Ready to start a new project?",
+        "collab": "Let's collaborate and build something extraordinary together.",
+        "rights": "All rights reserved.",
+        "privacy": "Privacy",
+        "terms": "Terms"
+    }
+}

@@ -1,0 +1,128 @@
+﻿{
+    "nav": {
+        "projects": "Proyectos",
+        "skills": "Habilidades",
+        "about": "Sobre Mí",
+        "trajectory": "Trayectoria",
+        "contact": "Contacto",
+        "admin": "Dashboard",
+        "returnHome": "Volver",
+        "socials": "Redes Sociales",
+        "cv": "CV"
+    },
+    "login": {
+        "visualTitle": "Portal de Acceso <br/>Seguro",
+        "visualSubtitle": "Accediendo a la suite de gestión digital ejecutiva.",
+        "username": "Identificador de Identidad",
+        "password": "Credencial de Seguridad",
+        "forgotPassword": "¿Olvidaste tu contraseña?",
+        "authenticate": "Autenticar Identidad",
+        "return": "Volver",
+        "welcome": "Bienvenido de nuevo. Por favor, autentica tu identidad.",
+        "error": "Fallo en la Verificación de Identidad"
+    },
+    "forgot": {
+        "title": "Recuperar Acceso",
+        "subtitle": "Ingresa tu email y te enviaremos un enlace<br>para restablecer tu contraseña",
+        "email": "Correo Electrónico",
+        "send": "Enviar Enlace",
+        "back": "Volver al Login"
+    },
+    "reset": {
+        "title": "Nueva Contraseña",
+        "subtitle": "Ingresa tu nueva contraseña<br>para recuperar el acceso",
+        "password": "Nueva Contraseña",
+        "confirm": "Confirmar Contraseña",
+        "save": "Guardar Contraseña",
+        "placeholder": "Mínimo 8 caracteres",
+        "placeholderConfirm": "Repite la contraseña",
+        "requirements": {
+            "length": "Mínimo 8 caracteres",
+            "upper": "Al menos una mayúscula",
+            "lower": "Al menos una minúscula",
+            "number": "Al menos un número",
+            "special": "Al menos un símbolo"
+        }
+    },
+    "brand": {
+        "portfolio": "Portafolio"
+    },
+    "hero": {
+        "greeting": "Ingeniería con Propósito",
+        "subtitle": "Desarrollador Full Stack y Arquitecto de Software",
+        "description": "Ingeniería de experiencias digitales de alto rendimiento con un enfoque en la calidad del código y el impacto en el usuario."
+    },
+    "projects": {
+        "title": "Trabajos Seleccionados",
+        "subtitle": "Una colección curada de experiencias digitales y soluciones de ingeniería construidas con precisión y propósito.",
+        "search": "Buscar proyectos...",
+        "filter_all": "Todos",
+        "loading": "Cargando proyectos...",
+        "loadingDetails": "Cargando Detalles del Proyecto...",
+        "none": "No se encontraron proyectos.",
+        "error": "Error al cargar los proyectos. Por favor, inténtelo de nuevo más tarde.",
+        "view": "Ver Proyecto",
+        "view_details": "Ver Detalles",
+        "details_title": "Detalles del Proyecto",
+        "links": "Enlaces",
+        "backCatalog": "Volver al Catálogo",
+        "back_home": "Volver al Inicio",
+        "not_found": "Proyecto No Encontrado",
+        "not_found_description": "El proyecto que buscas no existe o ha sido eliminado de nuestro catálogo.",
+        "no_links": "No hay enlaces públicos disponibles para este proyecto.",
+        "viewProject": "Ver Proyecto",
+        "github": "GitHub"
+    },
+    "skills": {
+        "title": "Mis Habilidades",
+        "subtitle": "Un conjunto de herramientas técnicas completo que permite la creación de soluciones digitales robustas y escalables."
+    },
+    "socials": {
+        "title": "Redes Sociales",
+        "subtitle": "Conectemos en otras plataformas digitales.",
+        "heading": "Conectando",
+        "headingAccent": "Visiones",
+        "description": "Mantente al día con mis últimos proyectos, artículos y contribuciones open source. Sígueme en mis redes para explorar cómo la tecnología transforma ideas en realidad."
+    },
+    "trajectory": {
+        "title": "Trayectoria",
+        "subtitle": "Una cronología de liderazgo técnico e impacto.",
+        "heading": "Construyendo",
+        "headingAccent": "Legado",
+        "description": "Mi trayectoria profesional se ha definido por una búsqueda constante de la excelencia y la innovación. A lo largo de los años, he tenido el privilegio de trabajar con equipos increíbles y contribuir a proyectos que han marcado una diferencia real."
+    },
+    "about": {
+        "title": "Identidad",
+        "subtitle": "Descubra la visión, experiencia y filosofía técnica detrás de mi trabajo.",
+        "heading": "Ingeniería con",
+        "headingAccent": "Propósito.",
+        "years": "Años de Experiencia",
+        "completed": "Proyectos Completados",
+        "loading": "Cargando...",
+        "description": "¡Hola! Soy un Desarrollador Full Stack con {years} años de experiencia en la construcción de aplicaciones web escalables. Me encanta resolver problemas complejos y aprender nuevas tecnologías."
+    },
+    "contact": {
+        "title": "Contacto",
+        "headingAccent": "AHORA",
+        "sectionSubtitle": "¿Tienes una idea o un proyecto en mente? Hablemos de cómo hacerlo realidad.",
+        "description": "Estoy siempre abierto a discutir nuevos proyectos, ideas creativas o oportunidades para formar parte de tus visiones. Conectemos a través de las redes sociales y comencemos a crear algo único.",
+        "form": {
+            "name": "Tu Nombre",
+            "email": "Correo Electrónico",
+            "message": "Mensaje",
+            "placeholderName": "Juan Pérez",
+            "placeholderEmail": "juan@ejemplo.com",
+            "placeholderMessage": "Cuéntame sobre tu proyecto...",
+            "send": "Enviar Mensaje",
+            "sending": "Enviando...",
+            "sent": "¡Enviado!"
+        }
+    },
+    "footer": {
+        "ready": "¿Listo para empezar un nuevo proyecto?",
+        "collab": "Colaboremos y construyamos algo extraordinario juntos.",
+        "rights": "Todos los derechos reservados.",
+        "privacy": "Privacidad",
+        "terms": "Términos"
+    }
+}

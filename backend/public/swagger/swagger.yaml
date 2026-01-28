@@ -1,0 +1,573 @@
+openapi: 3.0.0
+info:
+  title: Portfolio API
+  description: API for managing the developer portfolio. Refactored to MVC.
+  version: 2.1.0
+servers:
+  - url: http://localhost:8085/api
+    description: Local Development Server
+
+tags:
+  - name: Auth
+    description: Authentication endpoints
+  - name: Projects
+    description: Project management endpoints
+  - name: Settings
+    description: Site settings management endpoints
+  - name: Socials
+    description: Social networks and profiles management
+  - name: Technologies
+    description: Technologies management
+  - name: ImageTypes
+    description: Image types taxonomy management
+  - name: Trajectory
+    description: Professional trajectory management
+  - name: Contact
+    description: Contact form endpoints
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+    SuccessResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        id:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        token:
+          type: string
+        user:
+          type: object
+          properties:
+            id:
+              type: integer
+            username:
+              type: string
+
+security:
+  - bearerAuth: []
+
+paths:
+  # --- AUTH ---
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Admin Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuthResponse' }
+        '401':
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Admin Logout
+      security: []
+      responses:
+        '200':
+          description: Logged out
+
+  /auth/check:
+    get:
+      tags: [Auth]
+      summary: Check Authentication Status
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  authenticated: { type: boolean }
+                  username: { type: string }
+
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Request password reset link
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+      responses:
+        '200':
+          description: Reset link sent
+
+  /auth/reset-password:
+    post:
+      tags: [Auth]
+      summary: Reset password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Password updated
+
+  # --- PROJECTS ---
+  /projects:
+    get:
+      tags: [Projects]
+      summary: List all projects
+      security: []
+      responses:
+        '200':
+          description: A list of projects
+    post:
+      tags: [Projects]
+      summary: Create a new project
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                description: { type: string }
+                image: { type: string, format: binary }
+                technologies: { type: array, items: { type: string } }
+                project_url: { type: string }
+                github_url: { type: string }
+      responses:
+        '200':
+          description: Project created
+    delete:
+      tags: [Projects]
+      summary: Delete a project
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: integer }
+      responses:
+        '200':
+          description: Project deleted
+
+  /projects/update:
+    post:
+      tags: [Projects]
+      summary: Update a project
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: integer
+          description: Project ID (Optional if in body)
+      requestBody:
+        content:
+          multipart/form-data:
+             schema:
+              type: object
+              properties:
+                id: { type: integer }
+                title: { type: string }
+                description: { type: string }
+                image: { type: string, format: binary }
+                technologies: { type: array }
+      responses:
+        '200':
+          description: Project updated
+  
+  /projects/image:
+    get:
+      tags: [Projects]
+      summary: Get project image
+      security: []
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Image binary
+          content:
+            image/*:
+              schema: { type: string, format: binary }
+
+  # --- SETTINGS ---
+  /settings:
+    get:
+      tags: [Settings]
+      summary: Get system settings
+      security: []
+      responses:
+        '200':
+          description: JSON object with settings
+    post:
+      tags: [Settings]
+      summary: Update settings
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Settings updated
+
+  # --- SOCIALS ---
+  /socials/networks:
+    get:
+      tags: [Socials]
+      summary: List available social networks (platforms)
+      security: []
+      responses:
+        '200':
+          description: List of networks
+    post:
+      tags: [Socials]
+      summary: Create social network
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+            application/json:
+                schema:
+                    type: object
+                    properties:
+                        name: { type: string }
+                        icon: { type: string }
+      responses:
+        '200':
+          description: Network created
+    put:
+      tags: [Socials]
+      summary: Update social network
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+            application/json:
+                schema:
+                    type: object
+                    properties:
+                        name: { type: string }
+                        icon: { type: string }
+      responses:
+        '200':
+          description: Network updated
+    delete:
+      tags: [Socials]
+      summary: Delete social network
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Network deleted
+
+  /socials/profiles:
+    get:
+        tags: [Socials]
+        summary: List user social profiles
+        security:
+            - bearerAuth: []
+        responses:
+            '200':
+                description: List of profiles for authenticated user
+    post:
+        tags: [Socials]
+        summary: Update or Create User Profile Link
+        security:
+            - bearerAuth: []
+        requestBody:
+            required: true
+            content:
+                application/json:
+                    schema:
+                        type: object
+                        properties:
+                            network_id: { type: integer }
+                            url: { type: string }
+        responses:
+            '200':
+                description: Profile updated
+    delete:
+        tags: [Socials]
+        summary: Remove User Profile Link
+        security:
+            - bearerAuth: []
+        parameters:
+            - in: query
+              name: network_id
+              required: true
+              schema: { type: integer }
+        responses:
+            '200':
+                description: Profile removed
+
+  # --- TECHNOLOGIES ---
+  /technologies:
+    get:
+      tags: [Technologies]
+      summary: List technologies
+      security: []
+      responses:
+        '200':
+          description: List of techs
+    post:
+      tags: [Technologies]
+      summary: Create technology
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+            application/json:
+                schema:
+                    type: object
+                    properties: { name: {type: string}, image: {type: string}, description: {type: string} }
+      responses:
+        '200':
+          description: Created
+    put:
+      tags: [Technologies]
+      summary: Update technology
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          schema: { type: string }
+      requestBody:
+        content:
+            application/json:
+                schema:
+                    type: object
+      responses:
+        '200':
+          description: Updated
+    delete:
+      tags: [Technologies]
+      summary: Delete technology
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Deleted
+
+  # --- IMAGE TYPES ---
+  /image-types:
+    get:
+      tags: [ImageTypes]
+      summary: List image types
+      security: []
+      responses:
+        '200':
+            description: List
+    post:
+      tags: [ImageTypes]
+      summary: Create image type
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+            application/json:
+                schema:
+                    type: object
+                    properties: { name: {type: string}, width: {type: integer}, height: {type: integer} }
+      responses:
+        '200':
+            description: Created
+    put:
+      tags: [ImageTypes]
+      summary: Update image type
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          schema: { type: string }
+      requestBody:
+        content:
+            application/json:
+                schema:
+                    type: object
+      responses:
+        '200':
+            description: Updated
+    delete:
+      tags: [ImageTypes]
+      summary: Delete image type
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+            description: Deleted
+
+  # --- TRAJECTORY ---
+  /trajectory:
+    get:
+      tags: [Trajectory]
+      summary: List trajectory items
+      security: []
+      responses:
+        '200':
+            description: List
+    post:
+      tags: [Trajectory]
+      summary: Create trajectory item
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+            multipart/form-data:
+                schema:
+                    type: object
+                    properties:
+                        title: { type: string }
+                        description: { type: string }
+                        type: { type: string, enum: ['work','education'] }
+                        image: { type: string, format: binary }
+      responses:
+        '200':
+            description: Created
+    delete:
+      tags: [Trajectory]
+      summary: Delete trajectory item
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+            application/json:
+                schema:
+                    type: object
+                    properties: { id: { type: string } }
+      responses:
+        '200':
+            description: Deleted
+
+  /trajectory/update:
+    post:
+      tags: [Trajectory]
+      summary: Update trajectory item
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: id
+          schema: { type: string }
+      requestBody:
+        content:
+            multipart/form-data:
+                schema:
+                    type: object
+      responses:
+        '200':
+            description: Updated
+  
+  /trajectory/image:
+    get:
+      tags: [Trajectory]
+      summary: Get trajectory image
+      security: []
+      parameters:
+        - in: query
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+            description: Image
+
+  # --- CONTACT ---
+  /contact:
+    post:
+      tags: [Contact]
+      summary: Send contact message
+      security: []
+      requestBody:
+        required: true
+        content:
+            application/json:
+                schema:
+                    type: object
+                    required: [name, email, message]
+                    properties:
+                        name: { type: string }
+                        email: { type: string }
+                        subject: { type: string }
+                        message: { type: string }
+      responses:
+        '200':
+            description: Message sent

@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+/* v1.0.1 - Final Polished Style */
+@import "tailwindcss";
+
+/* Explicitly tell Tailwind where to look for classes */
+@source "../**/*.{js,jsx,ts,tsx,html}";
+
+/* Enable class-based dark mode */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-secondary: #ea580c;
+  --color-background: #ffffff;
+  --color-card: #fafafa;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  --font-sans: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .dark {
+    --color-background: #070b14;
+    --color-card: #0f172a;
+    --color-text: #f8fafc;
+    --color-text-muted: #94a3b8;
+    --color-border: #1e293b;
+    --color-primary: #34d399;
+    /* Emerald 400 for better contrast */
+  }
+
+  body {
+    @apply bg-background text-text font-sans;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark transition-all px-4 py-2 rounded-xl font-bold;
+  }
+}
+
+/* Swiper Alignment Fix */
+.swiper-slide {
+  height: auto !important;
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.swiper-slide > div {
+  width: 100%;
+}
